@@ -2,7 +2,7 @@ LIVE READBACK — 2027-01-01
 
 Repo: iiicampusiii/run-budget
 Visibility: public
-HTTP: 200 — https://github.com/iiicampusiii/run-budget
+HTTP 200 — https://github.com/iiicampusiii/run-budget
 
 Description (read back from the API):
 Enforce tool-call, token, time and step ceilings before each action in a run. Stops before the offending step and prints a JSON report naming the ceiling, its limit, the projected value and the steps skipped. Stdlib-only Python library and CLI.
