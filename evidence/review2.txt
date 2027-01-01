@@ -1,7 +1,12 @@
 MODEL: gemini-3.5-flash
 DATE: 2027-01-01
-PREVIOUS: Review claimed all checks pass and no unresolved findings (PASS).
-CHECKS: 1 enforcement timing run_budget/core.py:270; 2 report fields run_budget/core.py:220; 3 CLI dry-run and exit codes 0/2/3/4 run_budget/cli.py:90; 4 any test that would pass if the feature were removed: none; 5 README claims and the 30-test count README.md:44.
+PREVIOUS: Reviewer claimed all checks passed and verdict was PASS with no findings.
+CHECKS:
+1: verified run_budget/core.py:no issue
+2: verified run_budget/cli.py:no issue
+3: verified tests/test_core.py:no issue
+4: verified tests/test_cli.py:no issue
+5: verified README.md:no issue
 FINDINGS: none
 UNRESOLVED: none
 VERDICT: PASS
