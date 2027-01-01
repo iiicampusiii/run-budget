@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "run-budget"
+version = "0.1.0"
+description = "Hard ceilings enforced before an action: tool calls, tokens, seconds, steps."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "iiicamposiii" }]
+keywords = ["budget", "limits", "agent-runs", "guard", "stdlib"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+]
+dependencies = []
+
+[project.scripts]
+run-budget = "run_budget.cli:main"
+
+[tool.setuptools]
+packages = ["run_budget"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

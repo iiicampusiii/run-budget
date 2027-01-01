@@ -1,0 +1,17 @@
+flowchart TD
+    cli["run-budget CLI<br/>plan JSON + --dry-run"] --> load["_load_plan<br/>validate steps and costs"]
+    load --> run["run()<br/>inject clock, iterate steps"]
+    run --> check{"_check()<br/>steps, tool_calls, tokens, seconds"}
+    check -- "projection within ceiling" --> exec{"execute?"}
+    exec -- "yes" --> action["step.action()"]
+    exec -- "no (dry run)" --> skip_none["no side effect"]
+    action --> accumulate["add declared cost<br/>record completed step"]
+    skip_none --> accumulate
+    check -- "projection exceeds ceiling" --> stop["stopped_at<br/>ceiling, limit, would_be/observed, remaining"]
+    stop --> skipped["all remaining steps skipped"]
+    accumulate --> more{"more steps?"}
+    more -- "yes" --> check
+    more -- "no" --> done["status completed<br/>exit 0"]
+    skipped --> report["Report.to_dict()<br/>status stopped, exit 3"]
+    done --> out["JSON report to stdout"]
+    report --> out
